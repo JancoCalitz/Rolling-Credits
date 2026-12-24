@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ReactNode } from 'react'
+import { Suspense, type ReactNode } from 'react'
 import { createHashRouter, Link, RouterProvider } from 'react-router-dom'
 import { isConfigured } from './lib/supabase'
 import { useIsMobile } from './lib/useIsMobile'
@@ -10,12 +10,14 @@ import { DesktopLayout } from './layouts/desktop/DesktopLayout'
 import { DesktopAddPage, DesktopHome } from './layouts/desktop/DesktopHome'
 import { CreditsRoll } from './components/CreditsRoll'
 import { MilestoneToast } from './components/MilestoneToast'
+import { RouteError } from './components/RouteError'
+import { lazyPage } from './lib/lazyPage'
 
 // SheetJS is large: load the import page (and the other extras) only when opened.
-const ImportPage = lazy(() => import('./pages/Import'))
-const StatsPage = lazy(() => import('./pages/Stats'))
-const ReviewPage = lazy(() => import('./pages/Review'))
-const TimelinePage = lazy(() => import('./pages/Timeline'))
+const ImportPage = lazyPage(() => import('./pages/Import'))
+const StatsPage = lazyPage(() => import('./pages/Stats'))
+const ReviewPage = lazyPage(() => import('./pages/Review'))
+const TimelinePage = lazyPage(() => import('./pages/Timeline'))
 
 function NotConfigured() {
   return (
@@ -37,24 +39,26 @@ function ByLayout({ phone, pc }: { phone: ReactNode; pc: ReactNode }) {
 }
 
 const loadingPage = <section className="page"><p className="muted">Loading…</p></section>
-const lazyPage = (page: ReactNode) => <Suspense fallback={loadingPage}>{page}</Suspense>
+const suspended = (page: ReactNode) => <Suspense fallback={loadingPage}>{page}</Suspense>
 
 // A data router (rather than <HashRouter>) is what enables view transitions between pages.
 const router = createHashRouter([
   {
     path: 'review/:year',
     element: <Suspense fallback={<div className="rv" />}><ReviewPage /></Suspense>,
+    errorElement: <RouteError />,
   },
   {
     element: <ByLayout phone={<MobileLayout />} pc={<DesktopLayout />} />,
+    errorElement: <RouteError />,
     children: [
       { index: true, element: <ByLayout phone={<MobileHome />} pc={<DesktopHome />} /> },
       { path: 'add', element: <ByLayout phone={<MobileEditPage />} pc={<DesktopAddPage />} /> },
       { path: 'game/:id', element: <ByLayout phone={<MobileGamePage />} pc={<DesktopHome />} /> },
       { path: 'game/:id/edit', element: <ByLayout phone={<MobileEditPage />} pc={<DesktopHome />} /> },
-      { path: 'import', element: lazyPage(<ImportPage />) },
-      { path: 'stats', element: lazyPage(<StatsPage />) },
-      { path: 'timeline', element: lazyPage(<TimelinePage />) },
+      { path: 'import', element: suspended(<ImportPage />) },
+      { path: 'stats', element: suspended(<StatsPage />) },
+      { path: 'timeline', element: suspended(<TimelinePage />) },
       { path: '*', element: <section className="page"><h2>Not found</h2><Link to="/">Go home</Link></section> },
     ],
   },
