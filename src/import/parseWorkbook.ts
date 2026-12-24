@@ -111,7 +111,7 @@ function readRating(cell: XLSX.CellObject | undefined): { rating: number | null;
   if (!Number.isFinite(n) || n < 0 || n > 10) {
     return { rating: null, warning: `Rating: "${cell!.v}" is not between 0 and 10, left empty` }
   }
-  const rounded = Math.round(n * 10) / 10 // numeric(3,1)
+  const rounded = Math.round(n * 100) / 100 // numeric(4,2)
   return rounded === n
     ? { rating: n }
     : { rating: rounded, warning: `Rating: ${n} rounded to ${rounded}` }

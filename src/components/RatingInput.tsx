@@ -3,8 +3,11 @@ interface Props {
   onChange: (v: number | null) => void
 }
 
-/** 0–10 in half points, or not rated. */
+const STEP = 0.25
+
+/** 0–10 in quarter points, or not rated. */
 export function RatingInput({ value, onChange }: Props) {
+  const nudge = (d: number) => onChange(Math.min(10, Math.max(0, Math.round(((value ?? 5) + d) / STEP) * STEP)))
   return (
     <div className="rating-input">
       <div className="rating-row">
@@ -12,7 +15,7 @@ export function RatingInput({ value, onChange }: Props) {
           type="range"
           min={0}
           max={10}
-          step={0.5}
+          step={STEP}
           value={value ?? 5}
           className={value == null ? 'unset' : ''}
           aria-label="Fun rating out of 10"
@@ -22,8 +25,8 @@ export function RatingInput({ value, onChange }: Props) {
         <output className="rating-value">{value == null ? '–' : value}</output>
       </div>
       <div className="rating-actions">
-        <button type="button" className="btn-small" onClick={() => onChange(Math.max(0, (value ?? 5) - 0.5))} aria-label="Half a point less">−½</button>
-        <button type="button" className="btn-small" onClick={() => onChange(Math.min(10, (value ?? 5) + 0.5))} aria-label="Half a point more">+½</button>
+        <button type="button" className="btn-small" onClick={() => nudge(-STEP)} aria-label="A quarter point less">−¼</button>
+        <button type="button" className="btn-small" onClick={() => nudge(STEP)} aria-label="A quarter point more">+¼</button>
         {value != null && <button type="button" className="btn-small" onClick={() => onChange(null)}>Not rated</button>}
       </div>
     </div>

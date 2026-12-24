@@ -54,7 +54,9 @@ create policy "own games" on games for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 ```
 
-Still to run once in the Supabase SQL Editor: `supabase/setup.sql`. It replaces `date_precision` with `started_precision` and `finished_precision`, adds `created_at` and `import_raw`, makes `user_id` nullable with no default, and replaces the `own games` policy with open access for `anon`. The owner does not want a migrations workflow: any future schema change is one SQL paste in the SQL Editor, with numbered steps.
+`fun_rating` was later widened to `numeric(4,2)` for quarter points (`supabase/quarter-ratings.sql`).
+
+Already run in the Supabase SQL Editor: `supabase/setup.sql`. It replaces `date_precision` with `started_precision` and `finished_precision`, adds `created_at` and `import_raw`, makes `user_id` nullable with no default, and replaces the `own games` policy with open access for `anon`. The owner does not want a migrations workflow: any future schema change is one SQL paste in the SQL Editor, with numbered steps.
 
 ## Two layouts
 
@@ -68,7 +70,7 @@ The owner wants a separate phone view and PC view, not one stretched layout.
 ## Screens
 
 1. **Home**: currently playing, then the shelf. Filter by status, search, sort by date, rating or hours.
-2. **Add / edit**: only title and status are required. Ratings allow half points. Hours accept `68.5` or `68:34`.
+2. **Add / edit**: only title and status are required. Ratings allow quarter points (0.25 steps). Hours accept `68.5` or `68:34`.
 3. **Game page**: cover, dates (month and year when precision is `month`), hours, rating, comment, edit, finish.
 4. **Import**: see below.
 5. **Stats** (later): games and hours per year, top rated, longest.

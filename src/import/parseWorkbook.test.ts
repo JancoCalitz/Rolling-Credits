@@ -161,3 +161,11 @@ describe.skipIf(!realFile)('real spreadsheet', () => {
     expect(rows.filter((r) => r.game.comment != null)).toHaveLength(15)
   })
 })
+
+describe('ratings', () => {
+  it('keeps quarter points', () => {
+    const { rows } = parseWorkbook(workbook([['A', 'Yes', , , , 8.25], ['B', 'Yes', , , , 8.75]]))
+    expect(rows.map((r) => r.game.fun_rating)).toEqual([8.25, 8.75])
+    expect(rows.every((r) => r.warnings.length === 0)).toBe(true)
+  })
+})
