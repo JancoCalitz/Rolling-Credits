@@ -1,0 +1,18 @@
+node_modules/
+dist/
+*.local
+.env
+.env.*
+!.env.example
+
+# Never commit the spreadsheet
+*.xlsx
+*.xls
+~$*
+
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+*.log
+supabase/.temp/
+*.tsbuildinfo
