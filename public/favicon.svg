@@ -1,6 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#121014"/>
-  <rect x="14" y="16" width="36" height="5" rx="2.5" fill="#f2a541"/>
-  <rect x="18" y="28" width="28" height="5" rx="2.5" fill="#f2a541" opacity=".75"/>
-  <rect x="22" y="40" width="20" height="5" rx="2.5" fill="#f2a541" opacity=".5"/>
-</svg>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="rc-round"><rect width="512" height="512" rx="112"/></clipPath></defs><g clip-path="url(#rc-round)">
+  <defs>
+    <radialGradient id="e-bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#2b2119"/><stop offset=".55" stop-color="#17121a"/><stop offset="1" stop-color="#0c0a0e"/></radialGradient>
+    <radialGradient id="e-glow" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#f2a541" stop-opacity=".32"/><stop offset="1" stop-color="#f2a541" stop-opacity="0"/></radialGradient>
+    <linearGradient id="e-gold" x1="140" y1="96" x2="380" y2="440" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe3a3"/><stop offset=".35" stop-color="#f5b14f"/><stop offset=".7" stop-color="#e08f2e"/><stop offset="1" stop-color="#a65d18"/></linearGradient>
+    <linearGradient id="e-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="e-bowl"><path d="M150 132 H362 C362 246 322 312 256 322 C190 312 150 246 150 132 Z"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="url(#e-bg)"/>
+  <ellipse cx="256" cy="250" rx="210" ry="200" fill="url(#e-glow)"/>
+  <!-- handles -->
+  <path d="M156 160 C 92 160 92 262 176 270" fill="none" stroke="url(#e-gold)" stroke-width="20" stroke-linecap="round"/>
+  <path d="M356 160 C 420 160 420 262 336 270" fill="none" stroke="url(#e-gold)" stroke-width="20" stroke-linecap="round"/>
+  <!-- bowl + rim -->
+  <path d="M150 132 H362 C362 246 322 312 256 322 C190 312 150 246 150 132 Z" fill="url(#e-gold)"/>
+  <rect x="136" y="112" width="240" height="26" rx="10" fill="url(#e-gold)"/>
+  <rect x="146" y="116" width="220" height="5" rx="2.5" fill="#fff" opacity=".35"/>
+  <!-- stem, knot, base -->
+  <path d="M238 318 H274 L268 362 H244 Z" fill="url(#e-gold)"/>
+  <rect x="226" y="356" width="60" height="16" rx="8" fill="url(#e-gold)"/>
+  <path d="M206 384 H306 L322 412 H190 Z" fill="url(#e-gold)"/>
+  <rect x="172" y="410" width="168" height="30" rx="8" fill="url(#e-gold)"/>
+  <rect x="182" y="414" width="148" height="4" rx="2" fill="#fff" opacity=".28"/>
+  <g clip-path="url(#e-bowl)">
+    <!-- shine -->
+    <path d="M178 132 C176 200 190 262 222 300 L240 300 C206 262 196 200 198 132 Z" fill="url(#e-shine)" opacity=".7"/>
+    <!-- engraved lines (dark groove + light lip) -->
+    <rect x="140" y="176" width="232" height="5" fill="#5a3410" opacity=".85"/><rect x="140" y="181" width="232" height="2" fill="#ffe7b8" opacity=".55"/>
+    <rect x="140" y="268" width="232" height="5" fill="#5a3410" opacity=".85"/><rect x="140" y="273" width="232" height="2" fill="#ffe7b8" opacity=".55"/>
+  </g>
+  <!-- RC engraved: light lip offset, then dark letter -->
+  <g fill="none" stroke-width="20" stroke-linejoin="miter">
+    <g stroke="#ffe7b8" opacity=".6" transform="translate(0 3)">
+      <path d="M204 248 V198 H232 A16 16 0 0 1 232 230 H204 M226 230 L250 248"/>
+      <path d="M314 207 A27 27 0 1 0 314 239"/>
+    </g>
+    <g stroke="#6b3d12">
+      <path d="M204 248 V198 H232 A16 16 0 0 1 232 230 H204 M226 230 L250 248"/>
+      <path d="M314 207 A27 27 0 1 0 314 239"/>
+    </g>
+  </g>
+</g></svg>

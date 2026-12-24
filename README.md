@@ -10,7 +10,7 @@ Separate layouts for phone and PC, installable as an app.
 3. `npm run dev` and open the printed URL (it ends in `/Rolling-Credits/`).
 
 `npm test` runs the unit tests (the Excel acceptance test runs only when the spreadsheet is in the project folder; it is never committed).
-`npm run build` produces the static site in `dist/`. `node scripts/make-icons.mjs` regenerates the app icons.
+`npm run build` produces the static site in `dist/`. `node scripts/make-icons.mjs` regenerates every app icon size from `public/icons/icon.svg` (needs Edge or Chrome installed).
 
 ## Database
 
