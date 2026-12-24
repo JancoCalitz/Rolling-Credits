@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { NAV_ITEMS } from '../nav'
+import { RawgCredit } from '../../components/bits'
 
 export function DesktopLayout() {
   return (
@@ -10,7 +11,7 @@ export function DesktopLayout() {
         </h1>
         <nav aria-label="Main">
           {NAV_ITEMS.map((item) => (
-            <NavLink key={item.to} to={item.to} end className="d-navlink">
+            <NavLink key={item.to} to={item.to} end={item.to === '/'} className="d-navlink">
               <span aria-hidden="true">{item.icon}</span> {item.label}
             </NavLink>
           ))}
@@ -18,6 +19,9 @@ export function DesktopLayout() {
             <span aria-hidden="true">⇪</span> Import
           </NavLink>
         </nav>
+        <div className="d-sidebar-foot">
+          <RawgCredit />
+        </div>
       </aside>
       <main className="d-content">
         <Outlet />

@@ -1,0 +1,4 @@
+# Only used if you deploy with the Supabase CLI. The app has no login, so the
+# covers function must not require a user JWT (it checks the request origin instead).
+[functions.covers]
+verify_jwt = false

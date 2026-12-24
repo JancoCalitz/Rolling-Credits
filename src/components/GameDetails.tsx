@@ -1,0 +1,53 @@
+import { Link, useNavigate } from 'react-router-dom'
+import type { Game } from '../types'
+import { formatGameDate } from '../lib/dates'
+import { formatHours } from '../lib/hours'
+import { useGames } from '../data/GamesProvider'
+import { Cover } from './Cover'
+import { RawgCredit, StatusBadge } from './bits'
+
+/** The body of the game page: used full-screen on phone and in the side panel on PC. */
+export function GameDetails({ game, onDeleted }: { game: Game; onDeleted: () => void }) {
+  const { removeGame } = useGames()
+  const navigate = useNavigate()
+
+  async function onDelete() {
+    if (!window.confirm(`Delete "${game.title}"? This cannot be undone.`)) return
+    await removeGame(game.id)
+    onDeleted()
+  }
+
+  const started = formatGameDate(game.started_on, game.started_precision)
+  const finished = formatGameDate(game.finished_on, game.finished_precision)
+
+  return (
+    <article className="details">
+      <Cover game={game} size="large" />
+      <div className="details-body">
+        <h2 className="details-title">{game.title}</h2>
+        <StatusBadge status={game.status} />
+
+        <dl className="facts">
+          {started && (<><dt>Started</dt><dd>{started}</dd></>)}
+          {finished && (<><dt>Finished</dt><dd>{finished}</dd></>)}
+          {game.hours != null && (<><dt>Hours</dt><dd>{formatHours(game.hours)}</dd></>)}
+          {game.fun_rating != null && (<><dt>Fun</dt><dd className="rating">★ {game.fun_rating} / 10</dd></>)}
+          {game.played_with && (<><dt>Played with</dt><dd>{game.played_with}</dd></>)}
+        </dl>
+
+        {game.comment && <p className="comment">{game.comment}</p>}
+
+        <div className="details-actions">
+          {game.status !== 'finished' && (
+            <button className="btn-primary" onClick={() => navigate(`/game/${game.id}/edit?finish=1`)}>
+              Finish
+            </button>
+          )}
+          <Link className="btn-ghost" to={`/game/${game.id}/edit`}>Edit</Link>
+          <button className="btn-ghost btn-danger" onClick={onDelete}>Delete</button>
+        </div>
+        {game.cover_url && <RawgCredit />}
+      </div>
+    </article>
+  )
+}

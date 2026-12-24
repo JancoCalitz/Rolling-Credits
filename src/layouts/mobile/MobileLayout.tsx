@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { NAV_ITEMS } from '../nav'
+import { RawgCredit } from '../../components/bits'
 
 export function MobileLayout() {
   return (
@@ -12,6 +13,7 @@ export function MobileLayout() {
       </header>
       <main className="m-content">
         <Outlet />
+        <RawgCredit />
       </main>
       <nav className="m-bottomnav" aria-label="Main">
         {NAV_ITEMS.map((item) => (

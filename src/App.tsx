@@ -1,10 +1,18 @@
+import { lazy, Suspense } from 'react'
 import { HashRouter, Route, Routes, Link } from 'react-router-dom'
 import { isConfigured } from './lib/supabase'
 import { useIsMobile } from './lib/useIsMobile'
-import { Home } from './pages/Home'
-import { Placeholder } from './pages/Placeholder'
+import { GamesProvider, useGames } from './data/GamesProvider'
 import { MobileLayout } from './layouts/mobile/MobileLayout'
+import { MobileHome } from './layouts/mobile/MobileHome'
+import { MobileEditPage, MobileGamePage } from './layouts/mobile/MobilePages'
 import { DesktopLayout } from './layouts/desktop/DesktopLayout'
+import { DesktopAddPage, DesktopHome } from './layouts/desktop/DesktopHome'
+import { CreditsRoll } from './components/CreditsRoll'
+
+// SheetJS is large: load the import page (and stats) only when opened.
+const ImportPage = lazy(() => import('./pages/Import'))
+const StatsPage = lazy(() => import('./pages/Stats'))
 
 function NotConfigured() {
   return (
@@ -20,27 +28,54 @@ function NotConfigured() {
   )
 }
 
+const notFound = <section className="page"><h2>Not found</h2><Link to="/">Go home</Link></section>
+const loadingPage = <section className="page"><p className="muted">Loading…</p></section>
+
 function Routed() {
   const isMobile = useIsMobile()
-  const Layout = isMobile ? MobileLayout : DesktopLayout
-  return (
+  const shared = (
+    <>
+      <Route path="import" element={<Suspense fallback={loadingPage}><ImportPage /></Suspense>} />
+      <Route path="stats" element={<Suspense fallback={loadingPage}><StatsPage /></Suspense>} />
+      <Route path="*" element={notFound} />
+    </>
+  )
+  return isMobile ? (
     <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="add" element={<Placeholder title="Add game" note="Coming in build step 3." />} />
-        <Route path="stats" element={<Placeholder title="Stats" note="Coming in build step 6." />} />
-        <Route path="import" element={<Placeholder title="Import" note="Coming in build step 2." />} />
-        <Route path="*" element={<section className="page"><h2>Not found</h2><Link to="/">Go home</Link></section>} />
+      <Route element={<MobileLayout />}>
+        <Route index element={<MobileHome />} />
+        <Route path="add" element={<MobileEditPage />} />
+        <Route path="game/:id" element={<MobileGamePage />} />
+        <Route path="game/:id/edit" element={<MobileEditPage />} />
+        {shared}
+      </Route>
+    </Routes>
+  ) : (
+    <Routes>
+      <Route element={<DesktopLayout />}>
+        <Route index element={<DesktopHome />} />
+        <Route path="add" element={<DesktopAddPage />} />
+        <Route path="game/:id" element={<DesktopHome />} />
+        <Route path="game/:id/edit" element={<DesktopHome />} />
+        {shared}
       </Route>
     </Routes>
   )
 }
 
+function Credits() {
+  const { rolling, stopRolling } = useGames()
+  return rolling ? <CreditsRoll key={rolling.id} game={rolling} onDone={stopRolling} /> : null
+}
+
 export function App() {
   if (!isConfigured) return <NotConfigured />
   return (
-    <HashRouter>
-      <Routed />
-    </HashRouter>
+    <GamesProvider>
+      <HashRouter>
+        <Routed />
+        <Credits />
+      </HashRouter>
+    </GamesProvider>
   )
 }
