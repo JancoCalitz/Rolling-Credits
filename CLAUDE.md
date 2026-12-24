@@ -7,7 +7,7 @@ The repo is public. Never commit the spreadsheet, its comments, `.env.local`, or
 ## Stack
 
 - React, TypeScript, Vite
-- Supabase (Postgres and email/password login). The project and `games` table already exist
+- Supabase (Postgres). The project and `games` table already exist. **No login**: the owner chose a fully open app, so the front end uses the anonymous role and anyone with the link can read and edit
 - Hosted on GitHub Pages (static files only), installable as a web app (PWA)
 - SheetJS for reading Excel. Install the current release from https://cdn.sheetjs.com, not the outdated npm registry version
 - RAWG for cover art
@@ -54,16 +54,7 @@ create policy "own games" on games for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 ```
 
-Still to run. Save it as a migration and ask the owner to run it in the Supabase SQL Editor:
-
-```sql
-alter table games drop column date_precision;
-alter table games
-  add column started_precision text check (started_precision in ('month','day')),
-  add column finished_precision text check (finished_precision in ('month','day')),
-  add column created_at timestamptz not null default now(),
-  add column import_raw jsonb;
-```
+Still to run once in the Supabase SQL Editor: `supabase/setup.sql`. It replaces `date_precision` with `started_precision` and `finished_precision`, adds `created_at` and `import_raw`, makes `user_id` nullable with no default, and replaces the `own games` policy with open access for `anon`. The owner does not want a migrations workflow: any future schema change is one SQL paste in the SQL Editor, with numbered steps.
 
 ## Two layouts
 
@@ -76,13 +67,12 @@ The owner wants a separate phone view and PC view, not one stretched layout.
 
 ## Screens
 
-1. **Login**: no sign-up link.
-2. **Home**: currently playing, then the shelf. Filter by status, search, sort by date, rating or hours.
-3. **Add / edit**: only title and status are required. Ratings allow half points. Hours accept `68.5` or `68:34`.
-4. **Game page**: cover, dates (month and year when precision is `month`), hours, rating, comment, edit, finish.
-5. **Import**: see below.
-6. **Stats** (later): games and hours per year, top rated, longest.
-7. **Credits roll** (later): title, hours and rating scroll up when a game is finished. Skippable, and respects reduced motion.
+1. **Home**: currently playing, then the shelf. Filter by status, search, sort by date, rating or hours.
+2. **Add / edit**: only title and status are required. Ratings allow half points. Hours accept `68.5` or `68:34`.
+3. **Game page**: cover, dates (month and year when precision is `month`), hours, rating, comment, edit, finish.
+4. **Import**: see below.
+5. **Stats** (later): games and hours per year, top rated, longest.
+6. **Credits roll** (later): title, hours and rating scroll up when a game is finished. Skippable, and respects reduced motion.
 
 Look: dark background, large cover art, one warm accent colour.
 
@@ -121,7 +111,7 @@ Acceptance check for the current file: 17 games (14 finished, 1 playing, 1 dropp
 
 ## Cover art
 
-- Call RAWG from a Supabase Edge Function (`supabase/functions/covers`) that requires a signed-in user and allows requests from the GitHub Pages origin and localhost.
+- Call RAWG from a Supabase Edge Function (`supabase/functions/covers`) that accepts the anonymous role (there is no login) and allows requests only from the GitHub Pages origin and localhost.
 - Some titles are misspelt or short, so let the user pick from the search results and change the search text without renaming the game. Never attach a cover silently after an uncertain match.
 - A missing cover shows a tidy title card.
 - RAWG requires a visible link to https://rawg.io on every page that shows its data or images.
@@ -130,14 +120,14 @@ Acceptance check for the current file: 17 games (14 finished, 1 playing, 1 dropp
 
 Finish and check each step before the next.
 
-1. Scaffold, login, migration, and the GitHub Pages workflow (deploy early)
+1. Scaffold, setup SQL, and the GitHub Pages workflow (deploy early)
 2. Excel import, with unit tests for the traps above
 3. Shelf, game page and add/edit, in both layouts
 4. Cover art
 5. Installable web app
 6. Stats and credits roll
 
-Not in scope: sign-up, social features, achievements, Xbox syncing.
+Not in scope: login or sign-up, social features, achievements, Xbox syncing.
 
 ## Working with the owner
 

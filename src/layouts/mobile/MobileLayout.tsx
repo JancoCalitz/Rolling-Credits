@@ -8,7 +8,7 @@ export function MobileLayout() {
         <Link to="/" className="brand small-brand">
           Rolling <span>Credits</span>
         </Link>
-        <Link to="/account" className="m-iconbtn" aria-label="Account and import">⚙</Link>
+        <Link to="/import" className="m-iconbtn" aria-label="Import from Excel">⇪</Link>
       </header>
       <main className="m-content">
         <Outlet />

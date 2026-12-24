@@ -4,7 +4,7 @@ export type DatePrecision = 'month' | 'day'
 /** A row of the `games` table (after the 2026-12-24 migration). */
 export interface Game {
   id: string
-  user_id: string
+  user_id: string | null // unused: the app is open, no login
   title: string
   status: GameStatus
   started_on: string | null // ISO date, yyyy-mm-dd

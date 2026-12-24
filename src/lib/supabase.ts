@@ -10,8 +10,7 @@ const key = import.meta.env.VITE_SUPABASE_KEY as string | undefined
 /** True when both Supabase values are set at build time. */
 export const isConfigured = Boolean(url && key)
 
+/** No login: the app talks to Supabase as the anonymous role. */
 export const supabase: SupabaseClient | null = isConfigured
-  ? createClient(url!, key!, {
-      auth: { persistSession: true, autoRefreshToken: true },
-    })
+  ? createClient(url!, key!, { auth: { persistSession: false, autoRefreshToken: false } })
   : null

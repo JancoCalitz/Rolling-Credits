@@ -1,9 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { NAV_ITEMS } from '../nav'
-import { useAuth } from '../../auth/AuthProvider'
 
 export function DesktopLayout() {
-  const { session, signOut } = useAuth()
   return (
     <div className="d-shell">
       <aside className="d-sidebar">
@@ -20,10 +18,6 @@ export function DesktopLayout() {
             <span aria-hidden="true">⇪</span> Import
           </NavLink>
         </nav>
-        <div className="d-sidebar-foot">
-          <p className="muted small">{session?.user.email}</p>
-          <button className="btn-ghost" onClick={signOut}>Sign out</button>
-        </div>
       </aside>
       <main className="d-content">
         <Outlet />
