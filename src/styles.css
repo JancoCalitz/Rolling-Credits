@@ -468,3 +468,9 @@ legend { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.35rem; padding
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .tilt { transform: none !important; }
 }
+
+/* Change cover button on the game page */
+.details-cover { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.m-full .details-cover { align-self: center; align-items: center; width: 70%; }
+.m-full .details-cover .cover-large { max-width: 100%; }
+.cover-change { background: rgba(0,0,0,0.45); backdrop-filter: blur(6px); }

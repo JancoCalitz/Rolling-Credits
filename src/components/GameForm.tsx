@@ -82,8 +82,9 @@ export function GameForm({ game, finishing, onSave, onCancel }: Props) {
           <button type="button" className="btn-ghost" onClick={() => setPicking(true)} disabled={!title.trim()}>
             {coverUrl ? 'Change cover' : 'Find cover'}
           </button>
-          {coverUrl && <button type="button" className="btn-ghost" onClick={() => setCoverUrl(null)}>Remove cover</button>}
+          {coverUrl && <button type="button" className="btn-ghost" onClick={() => setCoverUrl('')}>Remove cover</button>}
           {coverUrl && <RawgCredit />}
+          {!game && !coverUrl && <p className="muted small">A cover is found automatically when you save.</p>}
         </div>
       </div>
 

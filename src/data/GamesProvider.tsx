@@ -1,6 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Game, NewGame } from '../types'
 import * as api from './games'
+import { searchCovers } from './covers'
+import { pickBestCover } from './autoCover'
 
 interface GamesState {
   games: Game[]
@@ -42,6 +44,29 @@ export function GamesProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     void reload()
   }, [reload])
+
+  // Automatic covers: every game whose cover_url is null gets RAWG's best match, one at a time.
+  // No match stores '' so the game is not looked up again (on any device).
+  const inFlight = useRef(new Set<string>())
+  const coversUnavailable = useRef(false)
+  useEffect(() => {
+    if (coversUnavailable.current) return
+    const next = games.find((g) => g.cover_url === null && !inFlight.current.has(g.id))
+    if (!next) return
+    inFlight.current.add(next.id)
+    void (async () => {
+      try {
+        const results = await searchCovers(next.title)
+        const cover = pickBestCover(next.title, results) ?? ''
+        const saved = await api.updateGame(next.id, { cover_url: cover })
+        setGames((list) => list.map((g) => (g.id === saved.id && g.cover_url === null ? { ...g, cover_url: saved.cover_url } : g)))
+      } catch {
+        // Covers function unreachable: stop for this session and try again next time the app opens.
+        coversUnavailable.current = true
+        inFlight.current.delete(next.id)
+      }
+    })()
+  }, [games])
 
   const value = useMemo<GamesState>(() => ({
     games,

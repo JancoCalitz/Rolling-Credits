@@ -15,6 +15,7 @@ export interface Game {
   fun_rating: number | null
   comment: string | null
   played_with: string | null
+  /** null = not looked up yet (gets an automatic cover); '' = deliberately none. */
   cover_url: string | null
   created_at: string
   import_raw: Record<string, unknown> | null

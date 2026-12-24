@@ -112,7 +112,8 @@ Acceptance check for the current file: 17 games (14 finished, 1 playing, 1 dropp
 ## Cover art
 
 - Call RAWG from a Supabase Edge Function (`supabase/functions/covers`) that accepts the anonymous role (there is no login) and allows requests only from the GitHub Pages origin and localhost.
-- Some titles are misspelt or short, so let the user pick from the search results and change the search text without renaming the game. Never attach a cover silently after an uncertain match.
+- Covers are attached automatically (the owner's decision, to save time): any game with `cover_url` null gets RAWG's best match, which is an exact title match ignoring case and punctuation, otherwise RAWG's top result. `''` means deliberately no cover (removed by the user, or nothing found) and is never looked up again.
+- The user can always replace a cover: **Change cover** on the game page and in the edit form opens the picker, where the search text can be changed without renaming the game.
 - A missing cover shows a tidy title card.
 - RAWG requires a visible link to https://rawg.io on every page that shows its data or images.
 

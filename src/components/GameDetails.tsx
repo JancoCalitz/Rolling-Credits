@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import type { Game } from '../types'
 import { formatGameDate } from '../lib/dates'
@@ -5,10 +6,12 @@ import { formatHours } from '../lib/hours'
 import { useGames } from '../data/GamesProvider'
 import { Ambient, Cover } from './Cover'
 import { RawgCredit, StatusBadge } from './bits'
+import { CoverPicker } from './CoverPicker'
 
 /** The body of the game page: used full-screen on phone and in the side panel on PC. */
 export function GameDetails({ game, onDeleted }: { game: Game; onDeleted: () => void }) {
-  const { removeGame, playCredits } = useGames()
+  const { removeGame, playCredits, saveGame } = useGames()
+  const [picking, setPicking] = useState(false)
   const navigate = useNavigate()
 
   async function onDelete() {
@@ -23,7 +26,12 @@ export function GameDetails({ game, onDeleted }: { game: Game; onDeleted: () => 
   return (
     <article className="details">
       <Ambient game={game} />
-      <Cover game={game} size="large" transition />
+      <div className="details-cover">
+        <Cover game={game} size="large" transition />
+        <button className="btn-small cover-change" onClick={() => setPicking(true)}>
+          {game.cover_url ? 'Change cover' : 'Find cover'}
+        </button>
+      </div>
       <div className="details-body">
         <h2 className="details-title">{game.title}</h2>
         <StatusBadge status={game.status} />
@@ -52,6 +60,13 @@ export function GameDetails({ game, onDeleted }: { game: Game; onDeleted: () => 
         </div>
         {game.cover_url && <RawgCredit />}
       </div>
+      {picking && (
+        <CoverPicker
+          title={game.title}
+          onPick={(url) => void saveGame(game.id, { cover_url: url })}
+          onClose={() => setPicking(false)}
+        />
+      )}
     </article>
   )
 }
