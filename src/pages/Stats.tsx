@@ -5,6 +5,7 @@ import { reviewYears } from '../lib/review'
 import { CountUp } from '../lib/motion'
 import { formatHours } from '../lib/hours'
 import { Cover } from '../components/Cover'
+import { HallOfFame } from '../components/HallOfFame'
 import type { Game } from '../types'
 
 function YearBars({ data, field, label, format }: {
@@ -81,6 +82,8 @@ export default function StatsPage() {
           ))}
         </div>
       )}
+
+      <HallOfFame games={games} />
 
       {years.length > 0 ? (
         <>

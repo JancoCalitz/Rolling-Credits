@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { NAV_ITEMS } from '../nav'
 import { RawgCredit } from '../../components/bits'
+import { OfflineNote } from '../../components/OfflineNote'
 
 export function DesktopLayout() {
   return (
@@ -24,6 +25,7 @@ export function DesktopLayout() {
         </div>
       </aside>
       <main className="d-content">
+        <OfflineNote />
         <Outlet />
       </main>
     </div>

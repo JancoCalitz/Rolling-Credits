@@ -6,6 +6,8 @@ import { CountUp, prefersReducedMotion } from '../lib/motion'
 import { formatHours } from '../lib/hours'
 import { Ambient, Cover } from '../components/Cover'
 import { RawgCredit } from '../components/bits'
+import { ShareButton } from '../components/ShareButton'
+import { yearCard } from '../lib/shareCard'
 import type { Game } from '../types'
 
 interface Slide {
@@ -215,7 +217,10 @@ export default function ReviewPage() {
         {index < list.length - 1 ? (
           <button className="btn-primary" onClick={next}>Next</button>
         ) : (
-          <button className="btn-primary" onClick={close}>Done</button>
+          <span className="rv-end-actions">
+            <ShareButton make={() => yearCard(review)} filename={`${review.year}-in-games.png`} title={`${review.year} in games`} />
+            <button className="btn-primary" onClick={close}>Done</button>
+          </span>
         )}
       </div>
       <div className="rv-credit"><RawgCredit /></div>

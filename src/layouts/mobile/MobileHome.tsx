@@ -6,6 +6,8 @@ import { useShelfState } from '../../lib/useShelfState'
 import { ShelfControls } from '../../components/ShelfControls'
 import { Cover } from '../../components/Cover'
 import { ErrorNote, Rating } from '../../components/bits'
+import { NowPlaying } from '../../components/NowPlaying'
+import { PlayNext } from '../../components/PlayNext'
 import type { Game } from '../../types'
 
 function Card({ game, index }: { game: Game; index: number }) {
@@ -34,14 +36,8 @@ export function MobileHome() {
     <section className="page m-home">
       {error && <ErrorNote message={error} onRetry={reload} />}
 
-      {browsing && playing.length > 0 && (
-        <>
-          <h2 className="section-title">Currently playing</h2>
-          <div className="m-playing">
-            {playing.map((g, i) => <Card key={g.id} game={g} index={i} />)}
-          </div>
-        </>
-      )}
+      {browsing && <NowPlaying games={playing} />}
+      {browsing && <PlayNext games={games} />}
 
       <h2 className="section-title">Shelf</h2>
       <ShelfControls state={shelf} onChange={setShelf} />

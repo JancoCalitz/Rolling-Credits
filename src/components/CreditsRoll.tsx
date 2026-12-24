@@ -4,6 +4,7 @@ import { formatHours } from '../lib/hours'
 import { formatGameDate } from '../lib/dates'
 import { prefersReducedMotion } from '../lib/motion'
 import { PLAYER_NAME } from '../config'
+import { buzz, HAPTIC } from '../lib/haptics'
 import { Ambient, Cover } from './Cover'
 
 /**
@@ -27,11 +28,12 @@ export function CreditsRoll({ game, onDone }: { game: Game; onDone: () => void }
     return () => window.removeEventListener('keydown', onKey)
   }, [onDone])
 
-  // After the stamp lands, close by itself (only in the animated version).
+  // When the stamp lands: a buzz, then close by itself (only in the animated version).
   useEffect(() => {
     if (phase !== 'stamp' || reduced) return
+    const thud = setTimeout(() => buzz(HAPTIC.stamp), 650)
     const t = setTimeout(onDone, 4500)
-    return () => clearTimeout(t)
+    return () => { clearTimeout(thud); clearTimeout(t) }
   }, [phase, reduced, onDone])
 
   function onRollEnd(e: AnimationEvent) {

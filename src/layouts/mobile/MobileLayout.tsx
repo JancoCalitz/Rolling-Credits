@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { NAV_ITEMS } from '../nav'
 import { RawgCredit } from '../../components/bits'
+import { OfflineNote } from '../../components/OfflineNote'
 
 export function MobileLayout() {
   return (
@@ -12,6 +13,7 @@ export function MobileLayout() {
         <Link to="/import" className="m-iconbtn" aria-label="Import from Excel">⇪</Link>
       </header>
       <main className="m-content">
+        <OfflineNote />
         <Outlet />
         <RawgCredit />
       </main>

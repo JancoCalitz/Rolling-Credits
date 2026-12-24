@@ -11,6 +11,8 @@ import { ErrorNote, Rating, StatusBadge } from '../../components/bits'
 import { GameDetails } from '../../components/GameDetails'
 import { EditGame } from '../../components/EditGame'
 import { Empty } from '../mobile/MobileHome'
+import { NowPlaying } from '../../components/NowPlaying'
+import { PlayNext } from '../../components/PlayNext'
 import type { Game } from '../../types'
 
 type View = 'grid' | 'table'
@@ -95,18 +97,17 @@ export function DesktopHome() {
           <Empty hasGames={false} />
         ) : view === 'grid' ? (
           <>
-            {browsing && playing.length > 0 && (
+            {browsing && (
               <>
-                <h3 className="section-title">Currently playing</h3>
-                <div className="d-grid d-grid-playing">
-                  {playing.map((g, i) => <Tile key={g.id} game={g} index={i} selected={g.id === id} />)}
-                </div>
+                {/* The selected game's cover is in the side panel: keep one element per transition name. */}
+                <NowPlaying games={playing.filter((g) => g.id !== id)} />
+                <PlayNext games={games} />
                 <h3 className="section-title">Shelf</h3>
               </>
             )}
             {list.length === 0 ? <Empty hasGames /> : (
               <div className="d-grid">
-                {list.map((g, i) => <Tile key={g.id} game={g} index={i + (browsing ? playing.length : 0)} selected={g.id === id} />)}
+                {list.map((g, i) => <Tile key={g.id} game={g} index={i} selected={g.id === id} />)}
               </div>
             )}
           </>

@@ -7,6 +7,8 @@ import { useGames } from '../data/GamesProvider'
 import { Ambient, Cover } from './Cover'
 import { RawgCredit, StatusBadge } from './bits'
 import { CoverPicker } from './CoverPicker'
+import { ShareButton } from './ShareButton'
+import { gameCard, slug } from '../lib/shareCard'
 
 /** The body of the game page: used full-screen on phone and in the side panel on PC. */
 export function GameDetails({ game, onDeleted }: { game: Game; onDeleted: () => void }) {
@@ -56,6 +58,7 @@ export function GameDetails({ game, onDeleted }: { game: Game; onDeleted: () => 
             <button className="btn-ghost" onClick={() => playCredits(game)}>▶ Roll credits</button>
           )}
           <Link className="btn-ghost" to={`/game/${game.id}/edit`}>Edit</Link>
+          <ShareButton make={() => gameCard(game)} filename={`${slug(game.title)}.png`} title={game.title} />
           <button className="btn-ghost btn-danger" onClick={onDelete}>Delete</button>
         </div>
         {game.cover_url && <RawgCredit />}

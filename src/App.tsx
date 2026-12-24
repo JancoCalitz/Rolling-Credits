@@ -9,11 +9,13 @@ import { MobileEditPage, MobileGamePage } from './layouts/mobile/MobilePages'
 import { DesktopLayout } from './layouts/desktop/DesktopLayout'
 import { DesktopAddPage, DesktopHome } from './layouts/desktop/DesktopHome'
 import { CreditsRoll } from './components/CreditsRoll'
+import { MilestoneToast } from './components/MilestoneToast'
 
 // SheetJS is large: load the import page (and the other extras) only when opened.
 const ImportPage = lazy(() => import('./pages/Import'))
 const StatsPage = lazy(() => import('./pages/Stats'))
 const ReviewPage = lazy(() => import('./pages/Review'))
+const TimelinePage = lazy(() => import('./pages/Timeline'))
 
 function NotConfigured() {
   return (
@@ -52,6 +54,7 @@ const router = createHashRouter([
       { path: 'game/:id/edit', element: <ByLayout phone={<MobileEditPage />} pc={<DesktopHome />} /> },
       { path: 'import', element: lazyPage(<ImportPage />) },
       { path: 'stats', element: lazyPage(<StatsPage />) },
+      { path: 'timeline', element: lazyPage(<TimelinePage />) },
       { path: '*', element: <section className="page"><h2>Not found</h2><Link to="/">Go home</Link></section> },
     ],
   },
@@ -68,6 +71,7 @@ export function App() {
     <GamesProvider>
       <RouterProvider router={router} />
       <Credits />
+      <MilestoneToast />
     </GamesProvider>
   )
 }

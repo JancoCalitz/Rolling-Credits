@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type PointerEvent } from 'react'
 import type { Game } from '../types'
 import { canHover, prefersReducedMotion } from '../lib/motion'
+import { sizedCover } from '../data/autoCover'
 
 /** Stable hue from the title, so each title card keeps its colour. */
 export function hue(title: string): number {
@@ -57,7 +58,7 @@ export function Cover({ game, size = 'grid', transition, tilt, showPlaying, effe
   return (
     <div className={classes} style={style} onPointerMove={tilt ? onMove : undefined} onPointerLeave={tilt ? onLeave : undefined}>
       {game.cover_url && !failed ? (
-        <img className="cover-img" src={game.cover_url} alt="" loading="lazy" decoding="async" onError={() => setFailed(true)} />
+        <img className="cover-img" src={sizedCover(game.cover_url, size === 'large' ? 640 : 420)} alt="" loading="lazy" decoding="async" onError={() => setFailed(true)} />
       ) : (
         <div className="title-card" style={{ background: titleGradient(game.title) }} aria-hidden="true">
           {size !== 'thumb' && <span>{game.title}</span>}
@@ -75,7 +76,7 @@ export function Cover({ game, size = 'grid', transition, tilt, showPlaying, effe
 /** Blurred cover (or title colours) used as a glowing backdrop. */
 export function Ambient({ game, className = '' }: { game: Pick<Game, 'title' | 'cover_url'>; className?: string }) {
   const style: CSSProperties = game.cover_url
-    ? { backgroundImage: `url("${game.cover_url}")` }
+    ? { backgroundImage: `url("${sizedCover(game.cover_url, 420)}")` }
     : { background: titleGradient(game.title) }
   return <div className={`ambient ${className}`} style={style} aria-hidden="true" />
 }
