@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useGames } from '../../data/GamesProvider'
 import { filterGames, sortGames, type SortKey } from '../../lib/shelf'
@@ -16,10 +16,17 @@ import type { Game } from '../../types'
 type View = 'grid' | 'table'
 const VIEW_KEY = 'rolling-credits:view'
 
-function Tile({ game, selected }: { game: Game; selected: boolean }) {
+function Tile({ game, selected, index }: { game: Game; selected: boolean; index: number }) {
   return (
-    <Link to={`/game/${game.id}`} className={`d-tile ${selected ? 'is-selected' : ''}`} aria-current={selected || undefined}>
-      <Cover game={game} />
+    <Link
+      to={`/game/${game.id}`}
+      viewTransition
+      className={`d-tile rise ${selected ? 'is-selected' : ''}`}
+      style={{ '--i': index } as CSSProperties}
+      aria-current={selected || undefined}
+    >
+      {/* The selected game's cover is in the side panel, so only one element carries its transition name. */}
+      <Cover game={game} transition={!selected} tilt showPlaying />
       {game.cover_url && <span className="d-tile-title">{game.title}</span>}
       <span className="d-tile-meta">
         <Rating value={game.fun_rating} />
@@ -63,7 +70,7 @@ export function DesktopHome() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && id && !editing && !document.querySelector('dialog[open]')) navigate('/')
+      if (e.key === 'Escape' && id && !editing && !document.querySelector('dialog[open]')) navigate('/', { viewTransition: true })
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -92,14 +99,14 @@ export function DesktopHome() {
               <>
                 <h3 className="section-title">Currently playing</h3>
                 <div className="d-grid d-grid-playing">
-                  {playing.map((g) => <Tile key={g.id} game={g} selected={g.id === id} />)}
+                  {playing.map((g, i) => <Tile key={g.id} game={g} index={i} selected={g.id === id} />)}
                 </div>
                 <h3 className="section-title">Shelf</h3>
               </>
             )}
             {list.length === 0 ? <Empty hasGames /> : (
               <div className="d-grid">
-                {list.map((g) => <Tile key={g.id} game={g} selected={g.id === id} />)}
+                {list.map((g, i) => <Tile key={g.id} game={g} index={i + (browsing ? playing.length : 0)} selected={g.id === id} />)}
               </div>
             )}
           </>
@@ -141,7 +148,7 @@ export function DesktopHome() {
 
       {id && (
         <aside className="d-panel" aria-label={selected ? `${selected.title} details` : 'Game details'}>
-          <button className="btn-ghost d-panel-close" onClick={() => navigate('/')} aria-label="Close panel">✕</button>
+          <button className="btn-ghost d-panel-close" onClick={() => navigate('/', { viewTransition: true })} aria-label="Close panel">✕</button>
           {editing ? (
             <EditGame />
           ) : selected ? (

@@ -15,6 +15,8 @@ interface GamesState {
   /** The game whose credits are rolling, if any. */
   rolling: Game | null
   stopRolling: () => void
+  /** Replay the credits for a game. */
+  playCredits: (game: Game) => void
 }
 
 const GamesContext = createContext<GamesState | null>(null)
@@ -61,6 +63,7 @@ export function GamesProvider({ children }: { children: ReactNode }) {
     addImported: (added) => setGames((list) => [...added, ...list]),
     rolling,
     stopRolling: () => setRolling(null),
+    playCredits: (game) => setRolling(game),
   }), [games, loading, error, reload, rolling])
 
   return <GamesContext.Provider value={value}>{children}</GamesContext.Provider>

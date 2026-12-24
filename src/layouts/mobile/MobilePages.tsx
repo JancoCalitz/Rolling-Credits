@@ -6,7 +6,7 @@ import { EditGame } from '../../components/EditGame'
 function BackBar({ to }: { to?: string }) {
   const navigate = useNavigate()
   return (
-    <button className="m-back" onClick={() => (to ? navigate(to) : navigate(-1))}>
+    <button className="m-back" onClick={() => (to ? navigate(to, { viewTransition: true }) : navigate(-1))}>
       ‹ Back
     </button>
   )

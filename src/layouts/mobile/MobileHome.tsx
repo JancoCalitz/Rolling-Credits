@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { useGames } from '../../data/GamesProvider'
 import { filterGames, sortGames } from '../../lib/shelf'
@@ -7,10 +8,10 @@ import { Cover } from '../../components/Cover'
 import { ErrorNote, Rating } from '../../components/bits'
 import type { Game } from '../../types'
 
-function Card({ game }: { game: Game }) {
+function Card({ game, index }: { game: Game; index: number }) {
   return (
-    <Link to={`/game/${game.id}`} className="m-card">
-      <Cover game={game} />
+    <Link to={`/game/${game.id}`} viewTransition className="m-card rise" style={{ '--i': index } as CSSProperties}>
+      <Cover game={game} transition showPlaying />
       {game.cover_url && <span className="m-card-title">{game.title}</span>}
       <Rating value={game.fun_rating} />
     </Link>
@@ -37,7 +38,7 @@ export function MobileHome() {
         <>
           <h2 className="section-title">Currently playing</h2>
           <div className="m-playing">
-            {playing.map((g) => <Card key={g.id} game={g} />)}
+            {playing.map((g, i) => <Card key={g.id} game={g} index={i} />)}
           </div>
         </>
       )}
@@ -51,7 +52,7 @@ export function MobileHome() {
         <Empty hasGames={games.length > 0} />
       ) : (
         <div className="m-grid">
-          {list.map((g) => <Card key={g.id} game={g} />)}
+          {list.map((g, i) => <Card key={g.id} game={g} index={i + playing.length} />)}
         </div>
       )}
     </section>

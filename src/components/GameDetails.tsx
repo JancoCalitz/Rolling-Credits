@@ -3,12 +3,12 @@ import type { Game } from '../types'
 import { formatGameDate } from '../lib/dates'
 import { formatHours } from '../lib/hours'
 import { useGames } from '../data/GamesProvider'
-import { Cover } from './Cover'
+import { Ambient, Cover } from './Cover'
 import { RawgCredit, StatusBadge } from './bits'
 
 /** The body of the game page: used full-screen on phone and in the side panel on PC. */
 export function GameDetails({ game, onDeleted }: { game: Game; onDeleted: () => void }) {
-  const { removeGame } = useGames()
+  const { removeGame, playCredits } = useGames()
   const navigate = useNavigate()
 
   async function onDelete() {
@@ -22,7 +22,8 @@ export function GameDetails({ game, onDeleted }: { game: Game; onDeleted: () => 
 
   return (
     <article className="details">
-      <Cover game={game} size="large" />
+      <Ambient game={game} />
+      <Cover game={game} size="large" transition />
       <div className="details-body">
         <h2 className="details-title">{game.title}</h2>
         <StatusBadge status={game.status} />
@@ -42,6 +43,9 @@ export function GameDetails({ game, onDeleted }: { game: Game; onDeleted: () => 
             <button className="btn-primary" onClick={() => navigate(`/game/${game.id}/edit?finish=1`)}>
               Finish
             </button>
+          )}
+          {game.status === 'finished' && (
+            <button className="btn-ghost" onClick={() => playCredits(game)}>▶ Roll credits</button>
           )}
           <Link className="btn-ghost" to={`/game/${game.id}/edit`}>Edit</Link>
           <button className="btn-ghost btn-danger" onClick={onDelete}>Delete</button>

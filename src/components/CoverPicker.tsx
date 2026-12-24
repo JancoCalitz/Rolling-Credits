@@ -73,7 +73,7 @@ export function CoverPicker({ title, onPick, onClose }: Props) {
                 disabled={!r.image}
                 onClick={() => { onPick(r.image!); dialog.current?.close() }}
               >
-                {r.image ? <img src={r.image} alt="" loading="lazy" /> : <span className="cover title-card"><span>No image</span></span>}
+                {r.image ? <img src={r.image} alt="" loading="lazy" /> : <span className="pick-noimg">No image</span>}
                 <span className="pick-name">{r.name}</span>
                 {r.released && <span className="muted small">{r.released.slice(0, 4)}</span>}
               </button>

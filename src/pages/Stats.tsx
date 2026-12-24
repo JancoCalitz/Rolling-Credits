@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { useGames } from '../data/GamesProvider'
 import { longest, perYear, topRated, totals, type YearStats } from '../lib/stats'
+import { reviewYears } from '../lib/review'
+import { CountUp } from '../lib/motion'
 import { formatHours } from '../lib/hours'
 import { Cover } from '../components/Cover'
 import type { Game } from '../types'
@@ -63,11 +65,22 @@ export default function StatsPage() {
     <section className="page stats">
       <h2>Stats</h2>
       <div className="tiles">
-        <div className="tile"><span className="tile-value">{t.games}</span><span className="tile-label">games</span></div>
-        <div className="tile"><span className="tile-value">{t.finished}</span><span className="tile-label">finished</span></div>
-        <div className="tile"><span className="tile-value">{t.hours}</span><span className="tile-label">hours logged</span></div>
-        <div className="tile"><span className="tile-value">{t.averageRating ?? '–'}</span><span className="tile-label">average fun</span></div>
+        <div className="tile"><span className="tile-value"><CountUp value={t.games} /></span><span className="tile-label">games</span></div>
+        <div className="tile"><span className="tile-value"><CountUp value={t.finished} /></span><span className="tile-label">finished</span></div>
+        <div className="tile"><span className="tile-value"><CountUp value={t.hours} /></span><span className="tile-label">hours logged</span></div>
+        <div className="tile"><span className="tile-value">{t.averageRating == null ? '–' : <CountUp value={t.averageRating} />}</span><span className="tile-label">average fun</span></div>
       </div>
+
+      {reviewYears(games).length > 0 && (
+        <div className="review-links">
+          {reviewYears(games).map((y) => (
+            <Link key={y} to={`/review/${y}`} className="review-link">
+              <span className="review-play" aria-hidden="true">▶</span>
+              <span><strong>{y}</strong> in review</span>
+            </Link>
+          ))}
+        </div>
+      )}
 
       {years.length > 0 ? (
         <>
